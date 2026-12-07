@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "theme",
   "theme_type": "skin",
-  "id": "builtin-frost",
+  "id": "frost",
   "name": "Frost",
   "version": "1.0.0",
   "publisher": "urmail-official",
