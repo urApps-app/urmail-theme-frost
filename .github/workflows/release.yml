@@ -16,36 +16,35 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Go
-        uses: actions/setup-go@v5
-        with:
-          go-version: "1.24"
-
       - name: Validate theme manifest and assets
         run: make validate
 
-      - name: Install urmailctl
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          if [ -z "${{ vars.URMAILCTL_URL }}" ]; then
-            echo "URMAILCTL_URL repository variable is not set; skipping urmailctl download"
-            exit 1
-          fi
-          curl -fsSL "${{ vars.URMAILCTL_URL }}" -o urmailctl
-          chmod +x urmailctl
+      - name: Clone urmail for urmailctl
+        run: git clone --depth 1 https://github.com/urApps-app/urmail.git /tmp/urmail
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: /tmp/urmail/go.mod
+
+      - name: Build urmailctl
+        run: (cd /tmp/urmail && go build -o /tmp/urmailctl ./cmd/urmailctl)
 
       - name: Pack signed .urtheme archive
         env:
-          URMAIL_SIGNING_KEY: ${{ secrets.URMAIL_SIGNING_KEY }}
+          URMAIL_OFFICIAL_SIGNING_KEY: ${{ secrets.URMAIL_OFFICIAL_SIGNING_KEY }}
         run: |
-          printf '%s' "$URMAIL_SIGNING_KEY" > /tmp/signing.key
+          if [ -z "${URMAIL_OFFICIAL_SIGNING_KEY}" ]; then
+            echo "URMAIL_OFFICIAL_SIGNING_KEY secret is not set" >&2
+            exit 1
+          fi
+          printf '%s\n' "${URMAIL_OFFICIAL_SIGNING_KEY}" > /tmp/signing.key
           chmod 600 /tmp/signing.key
-          make pack URMAILCTL=./urmailctl SIGNING_KEY=/tmp/signing.key
+          make pack URMAILCTL=/tmp/urmailctl SIGNING_KEY=/tmp/signing.key
           rm -f /tmp/signing.key
 
       - name: Upload release asset
-        if: startsWith(github.ref, 'refs/tags/')
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: dist/frost.urtheme
