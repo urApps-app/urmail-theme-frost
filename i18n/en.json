@@ -1,0 +1,11 @@
+{
+  "theme.frost.name": "Frost",
+  "theme.frost.description": "Cool modern enterprise workspace theme with glacier blue accents, sharp corners, and floating card layout.",
+  "theme.frost.style.glacier": "Glacier",
+  "theme.frost.style.slate": "Nordic Slate",
+  "theme.frost.style.aurora": "Arctic Teal",
+  "theme.frost.config.accent_override.title": "Accent Color Override",
+  "theme.frost.config.accent_override.description": "Optional hex color overriding the active style variation's primary accent.",
+  "theme.frost.config.sidebar_width.title": "Sidebar Width (px)",
+  "theme.frost.config.sidebar_width.description": "Custom navigation sidebar width in pixels."
+}
