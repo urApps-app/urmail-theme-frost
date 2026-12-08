@@ -1,6 +1,6 @@
-# Frost — urMail.cn Official Webmail Theme
+# Frost — urMail Official Webmail Theme
 
-Cool modern enterprise webmail theme for [urMail.cn](https://urmail.cn) with glacier blue accents, sharp corners, and floating card layout.
+Cool modern enterprise webmail theme for [urMail](https://github.com/urApps-app/urmail) with glacier blue accents, sharp corners, and floating card layout.
 
 ## Compatibility
 
@@ -39,7 +39,7 @@ The signed package is written to `dist/frost.urtheme`.
 
 ## Install
 
-Install on a urMail.cn instance:
+Install on a urMail instance:
 
 ```bash
 urmailctl theme install dist/frost.urtheme
