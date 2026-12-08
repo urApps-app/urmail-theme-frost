@@ -1,6 +1,7 @@
 {
   "theme.frost.name": "Frost",
   "theme.frost.description": "Cool modern enterprise workspace theme with glacier blue accents, sharp corners, and floating card layout.",
+  "theme.frost.readme": "Frost brings crisp winter glassmorphism, refined Inter & CJK typography, and adaptive light/dark contrast to urMail.cn. Designed for both Workspace and classic Webmail shells, it includes three style variations (Glacier, Nordic Slate, Arctic Teal) plus customizable accent color override and sidebar width.",
   "theme.frost.style.glacier": "Glacier",
   "theme.frost.style.slate": "Nordic Slate",
   "theme.frost.style.aurora": "Arctic Teal",
