@@ -4,12 +4,13 @@
   "theme_type": "skin",
   "id": "frost",
   "name": "Frost",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "publisher": "urmail-official",
   "license": "AGPL-3.0",
-  "description": "Cool modern enterprise webmail theme with glacier blue accents, sharp corners, and floating card layout.",
+  "description": "Cool modern enterprise workspace theme with glacier blue accents, sharp corners, and floating card layout.",
   "default_options": {
-    "radius": "sharp"
+    "radius": "sharp",
+    "style_variation": "glacier"
   },
   "compatibility": {
     "webmail_api": "^1.1.0",
@@ -23,6 +24,15 @@
     "workspace.mail.message.banner@1",
     "workspace.mail.compose.toolbar@1",
     "workspace.settings.nav@1",
+    "console.plugin.settings@1",
+    "console.menu@1",
+    "workspace.home.widget@1",
+    "workspace.command.action@1",
+    "workspace.mail.reading.sidebar@1",
+    "workspace.calendar.event.toolbar@1",
+    "workspace.contacts.detail.panel@1",
+    "workspace.tasks.item.action@1",
+    "workspace.notes.editor.toolbar@1",
     "webmail.sidebar.nav@1",
     "webmail.message.toolbar@1",
     "webmail.message.banner@1",
@@ -32,5 +42,192 @@
   "supported_capabilities": [
     "ai.assistant@1",
     "mail.source@1"
-  ]
+  ],
+  "style_variations": [
+    {
+      "id": "glacier",
+      "name": "Glacier",
+      "name_i18n": {
+        "zh-CN": "冰川蓝",
+        "en": "Glacier"
+      },
+      "description": "Crisp Glacier Blue accents with cool ice-tinted surfaces and sharp corners.",
+      "swatches": ["#0369a1", "#38bdf8", "#f4f7fb"],
+      "default_options": {
+        "radius": "sharp"
+      },
+      "tokens": {
+        "light": {
+          "--vellum-ground": "#f4f7fb",
+          "--vellum-surface": "#ffffff",
+          "--vellum-surface-muted": "#ebf0f7",
+          "--vellum-surface-inset": "#e2e8f2",
+          "--vellum-border": "#d8e1ee",
+          "--vellum-border-subtle": "#e8eef7",
+          "--vellum-border-strong": "#b8c7dc",
+          "--vellum-row-hover": "#eef3fa",
+          "--vellum-row-selected": "#e6effa",
+          "--vellum-row-active": "#e0edff",
+          "--brand-primary": "#0369a1",
+          "--vellum-brand-strong": "#075985",
+          "--vellum-brand-soft": "#e0f2fe",
+          "--vellum-brand-border": "#bae6fd",
+          "--vellum-cta-foreground": "#ffffff",
+          "--vellum-radius-sm": "2px",
+          "--vellum-radius-md": "4px",
+          "--vellum-radius-lg": "6px"
+        },
+        "dark": {
+          "--vellum-ground": "#0b111e",
+          "--vellum-surface": "#111a2e",
+          "--vellum-surface-muted": "#17233c",
+          "--vellum-surface-inset": "#1e2d4d",
+          "--vellum-row-hover": "rgba(56, 189, 248, 0.08)",
+          "--vellum-row-selected": "rgba(56, 189, 248, 0.12)",
+          "--vellum-row-active": "rgba(37, 99, 235, 0.22)",
+          "--brand-primary": "#38bdf8",
+          "--vellum-brand-strong": "#7dd3fc",
+          "--vellum-brand-soft": "rgba(56, 189, 248, 0.16)",
+          "--vellum-brand-border": "rgba(56, 189, 248, 0.32)",
+          "--vellum-cta-foreground": "#0f172a",
+          "--vellum-radius-sm": "2px",
+          "--vellum-radius-md": "4px",
+          "--vellum-radius-lg": "6px"
+        }
+      }
+    },
+    {
+      "id": "slate",
+      "name": "Nordic Slate",
+      "name_i18n": {
+        "zh-CN": "北欧岩灰",
+        "en": "Nordic Slate"
+      },
+      "description": "Deep Slate accents on a cool neutral canvas with balanced standard corners.",
+      "swatches": ["#334155", "#94a3b8", "#f8fafc"],
+      "default_options": {
+        "radius": "standard"
+      },
+      "tokens": {
+        "light": {
+          "--vellum-ground": "#f8fafc",
+          "--vellum-surface": "#ffffff",
+          "--vellum-surface-muted": "#f1f5f9",
+          "--vellum-surface-inset": "#e2e8f0",
+          "--vellum-border": "#cbd5e1",
+          "--vellum-border-subtle": "#e2e8f0",
+          "--vellum-border-strong": "#94a3b8",
+          "--vellum-row-hover": "#f1f5f9",
+          "--vellum-row-selected": "#e2e8f0",
+          "--vellum-row-active": "#cbd5e1",
+          "--brand-primary": "#334155",
+          "--vellum-brand-strong": "#1e293b",
+          "--vellum-brand-soft": "#f1f5f9",
+          "--vellum-brand-border": "#cbd5e1",
+          "--vellum-cta-foreground": "#ffffff",
+          "--vellum-radius-sm": "4px",
+          "--vellum-radius-md": "6px",
+          "--vellum-radius-lg": "8px"
+        },
+        "dark": {
+          "--vellum-ground": "#0f172a",
+          "--vellum-surface": "#1e293b",
+          "--vellum-surface-muted": "#273549",
+          "--vellum-surface-inset": "#334155",
+          "--vellum-row-hover": "rgba(148, 163, 184, 0.10)",
+          "--vellum-row-selected": "rgba(148, 163, 184, 0.16)",
+          "--vellum-row-active": "rgba(148, 163, 184, 0.24)",
+          "--brand-primary": "#94a3b8",
+          "--vellum-brand-strong": "#cbd5e1",
+          "--vellum-brand-soft": "rgba(148, 163, 184, 0.16)",
+          "--vellum-brand-border": "rgba(148, 163, 184, 0.30)",
+          "--vellum-cta-foreground": "#0f172a",
+          "--vellum-radius-sm": "4px",
+          "--vellum-radius-md": "6px",
+          "--vellum-radius-lg": "8px"
+        }
+      }
+    },
+    {
+      "id": "aurora",
+      "name": "Arctic Teal",
+      "name_i18n": {
+        "zh-CN": "极光青",
+        "en": "Arctic Teal"
+      },
+      "description": "Deep Teal accents paired with an ice-mint ground and crisp sharp corners.",
+      "swatches": ["#0f766e", "#2dd4bf", "#f2fbfa"],
+      "default_options": {
+        "radius": "sharp"
+      },
+      "tokens": {
+        "light": {
+          "--vellum-ground": "#f2fbfa",
+          "--vellum-surface": "#ffffff",
+          "--vellum-surface-muted": "#e6f6f4",
+          "--vellum-surface-inset": "#d5efec",
+          "--vellum-border": "#cce8e4",
+          "--vellum-border-subtle": "#e0f2ef",
+          "--vellum-border-strong": "#99d5cd",
+          "--vellum-row-hover": "#eaf8f6",
+          "--vellum-row-selected": "#dcf3f0",
+          "--vellum-row-active": "#cceee9",
+          "--brand-primary": "#0f766e",
+          "--vellum-brand-strong": "#115e59",
+          "--vellum-brand-soft": "#ccfbf1",
+          "--vellum-brand-border": "#99f6e4",
+          "--vellum-cta-foreground": "#ffffff",
+          "--vellum-radius-sm": "2px",
+          "--vellum-radius-md": "4px",
+          "--vellum-radius-lg": "6px"
+        },
+        "dark": {
+          "--vellum-ground": "#07191a",
+          "--vellum-surface": "#0d2426",
+          "--vellum-surface-muted": "#133133",
+          "--vellum-surface-inset": "#1a4042",
+          "--vellum-row-hover": "rgba(45, 212, 191, 0.08)",
+          "--vellum-row-selected": "rgba(45, 212, 191, 0.14)",
+          "--vellum-row-active": "rgba(45, 212, 191, 0.22)",
+          "--brand-primary": "#2dd4bf",
+          "--vellum-brand-strong": "#5eead4",
+          "--vellum-brand-soft": "rgba(45, 212, 191, 0.16)",
+          "--vellum-brand-border": "rgba(45, 212, 191, 0.32)",
+          "--vellum-cta-foreground": "#042f2e",
+          "--vellum-radius-sm": "2px",
+          "--vellum-radius-md": "4px",
+          "--vellum-radius-lg": "6px"
+        }
+      }
+    }
+  ],
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "accent_override": {
+        "type": "string",
+        "title": "Accent Color Override",
+        "description": "Optional hex color overriding the active style variation's primary accent.",
+        "format": "color"
+      },
+      "sidebar_width": {
+        "type": "integer",
+        "title": "Sidebar Width (px)",
+        "description": "Custom navigation sidebar width in pixels.",
+        "minimum": 200,
+        "maximum": 320,
+        "default": 240
+      }
+    }
+  },
+  "token_bindings": {
+    "accent_override": {
+      "light": "--brand-primary",
+      "dark": "--brand-primary"
+    },
+    "sidebar_width": {
+      "css_var": "--vellum-sidebar-width",
+      "unit": "px"
+    }
+  }
 }
