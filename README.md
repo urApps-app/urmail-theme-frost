@@ -42,7 +42,7 @@ The signed package is written to `dist/frost.urtheme`.
 Install on a urMail.cn instance:
 
 ```bash
-urmailctl theme install --file dist/frost.urtheme
+urmailctl theme install dist/frost.urtheme
 ```
 
 ## License

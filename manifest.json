@@ -4,10 +4,13 @@
   "theme_type": "skin",
   "id": "frost",
   "name": "Frost",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "publisher": "urmail-official",
   "license": "AGPL-3.0",
   "description": "Cool modern enterprise webmail theme with glacier blue accents, sharp corners, and floating card layout.",
+  "default_options": {
+    "radius": "sharp"
+  },
   "compatibility": {
     "webmail_api": "^1.1.0",
     "theme_sdk": "^1.0.0",
