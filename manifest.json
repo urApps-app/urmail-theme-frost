@@ -4,7 +4,7 @@
   "theme_type": "theme",
   "id": "frost",
   "name": "Frost",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "publisher": "urmail-official",
   "license": "AGPL-3.0",
   "description": "Cool modern enterprise workspace theme with glacier blue accents, sharp corners, and floating card layout.",
@@ -25,10 +25,15 @@
   ],
   "default_options": {
     "radius": "sharp",
-    "style_variation": "glacier"
+    "style_variation": "glacier",
+    "extension_layout": {
+      "mail_accounts_style": "tree",
+      "ai_panel_position": "sidebar",
+      "banner_style": "card"
+    }
   },
   "compatibility": {
-    "webmail_api": "^1.1.0",
+    "webmail_api": "^1.2.0",
     "theme_sdk": "^1.0.0",
     "urmail_version": "*"
   },
@@ -56,7 +61,10 @@
   ],
   "supported_capabilities": [
     "ai.assistant@1",
-    "mail.source@1"
+    "mail.source@1",
+    "calendar.source@1",
+    "contacts.source@1",
+    "attachment.source@1"
   ],
   "style_variations": [
     {
