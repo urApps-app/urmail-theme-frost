@@ -13,5 +13,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install esbuild
+        run: npm install --no-save esbuild
+
       - name: Validate theme manifest and assets
         run: make validate
