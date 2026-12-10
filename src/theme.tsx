@@ -32,9 +32,22 @@ function FrostDefaultHero() {
 
 type HomeTemplateProps = Record<string, unknown> & { children?: ReactNode };
 
+const homeWrapperCache = new WeakMap<
+  ComponentType<Record<string, unknown>>,
+  ComponentType<HomeTemplateProps>
+>();
+let defaultHomeWrapper: ComponentType<HomeTemplateProps> | null = null;
+
 function createFrostWorkspaceHome(
   CoreHome?: ComponentType<Record<string, unknown>>,
 ): ComponentType<HomeTemplateProps> {
+  if (CoreHome) {
+    const cached = homeWrapperCache.get(CoreHome);
+    if (cached) return cached;
+  } else if (defaultHomeWrapper) {
+    return defaultHomeWrapper;
+  }
+
   function FrostWorkspaceHome(props: HomeTemplateProps) {
     return (
       <div className="frost-workspace-home" data-theme="frost">
@@ -42,6 +55,7 @@ function createFrostWorkspaceHome(
           name="theme.frost.workspace.hero"
           layout="vertical"
           context={{ themeId: id }}
+          fallback={<FrostDefaultHero />}
         />
         {CoreHome ? (
           <CoreHome {...props} />
@@ -56,6 +70,11 @@ function createFrostWorkspaceHome(
   }
 
   FrostWorkspaceHome.displayName = "FrostWorkspaceHome";
+  if (CoreHome) {
+    homeWrapperCache.set(CoreHome, FrostWorkspaceHome);
+  } else {
+    defaultHomeWrapper = FrostWorkspaceHome;
+  }
   return FrostWorkspaceHome;
 }
 

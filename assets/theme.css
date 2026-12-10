@@ -1,6 +1,7 @@
 /* Frost v3.0.0 — urMail Official Theme
  * Cool modern enterprise workspace styling harmonizing with light/dark modes
- * and style variations (glacier, slate, aurora) via --um-* CSS custom properties.
+ * and style variations (glacier, slate, aurora) via --um-* CSS custom properties
+ * and public [data-um-*] workspace layout attributes.
  */
 
 [data-urmail-skin="active"] {
@@ -30,8 +31,7 @@
 }
 
 /* Workspace & shell typography and crisp cool-slate framing */
-[data-urmail-skin="active"] .vellum-shell,
-[data-urmail-skin="active"] .webmail-vellum-root {
+[data-urmail-skin="active"] [data-um-workspace] {
   font-family: var(--um-font-family, var(--frost-font-sans));
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
@@ -39,8 +39,8 @@
 }
 
 /* Subtle translucent header & toolbar polish */
-[data-urmail-skin="active"] .vellum-shell header,
-[data-urmail-skin="active"] .webmail-vellum-root header {
+[data-urmail-skin="active"] [data-um-workspace] [data-um-topbar],
+[data-urmail-skin="active"] [data-um-workspace] header {
   background-color: var(--frost-glass-surface);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -48,13 +48,13 @@
 }
 
 /* Sidebar refinement with optional custom width binding */
-[data-urmail-skin="active"] .vellum-sidebar:not([data-collapsed="true"]) {
+[data-urmail-skin="active"] [data-um-sidebar]:not([data-collapsed="true"]) {
   width: var(--um-sidebar-width, 14rem);
   background-color: var(--um-surface-muted);
   border-color: var(--um-border);
 }
 
-[data-urmail-skin="active"] .webmail-vellum-root[data-layout-sidebar="floating"] .vellum-sidebar {
+[data-urmail-skin="active"] [data-um-workspace][data-layout-sidebar="floating"] [data-um-sidebar] {
   background-color: var(--frost-glass-surface);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -63,67 +63,48 @@
 }
 
 /* Floating card elevation & crisp border alignment */
-[data-urmail-skin="active"] .vellum-shell [data-slot="card"],
-[data-urmail-skin="active"] .vellum-shell .rounded-lg.border,
-[data-urmail-skin="active"] .vellum-shell .rounded-md.border {
+[data-urmail-skin="active"] [data-um-workspace] [data-slot="card"] {
   border-color: var(--um-border);
   box-shadow: var(--frost-shadow-sm);
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
-[data-urmail-skin="active"] .vellum-shell [data-slot="card"]:hover {
+[data-urmail-skin="active"] [data-um-workspace] [data-slot="card"]:hover {
   border-color: var(--um-border-strong);
 }
 
 /* Mail list row hover, selection & active reading indicator */
-[data-urmail-skin="active"] .mail-row-item {
+[data-urmail-skin="active"] [data-um-mail-row] {
   border-bottom-color: var(--um-border-subtle);
   transition: background-color 120ms ease, border-color 120ms ease;
 }
 
-[data-urmail-skin="active"] .mail-row-item:hover {
+[data-urmail-skin="active"] [data-um-mail-row]:hover {
   background-color: var(--um-row-hover);
 }
 
-[data-urmail-skin="active"] .mail-row-item[data-selected="true"] {
+[data-urmail-skin="active"] [data-um-mail-row][data-selected="true"] {
   background-color: var(--um-row-selected);
 }
 
-[data-urmail-skin="active"] .mail-row-item[data-active="true"] {
+[data-urmail-skin="active"] [data-um-mail-row][data-active="true"] {
   background-color: var(--um-row-active);
   box-shadow: inset 3px 0 0 var(--brand-primary);
 }
 
-/* Login shell refinement: subtle cool atmospheric radial backdrop */
-[data-urmail-skin="active"] main.vellum-shell.min-h-screen,
-[data-urmail-skin="active"] div.vellum-shell.min-h-screen {
-  background-image:
-    radial-gradient(ellipse 80% 55% at 50% -10%, var(--um-brand-soft), transparent 70%),
-    linear-gradient(180deg, var(--um-ground) 0%, var(--um-surface-muted) 100%);
-}
-
-[data-urmail-skin="active"] main.vellum-shell.min-h-screen [data-slot="card"],
-[data-urmail-skin="active"] div.vellum-shell.min-h-screen [data-slot="card"] {
-  background-color: var(--frost-glass-surface);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-color: var(--um-border);
-  box-shadow: var(--frost-shadow-lg);
-}
-
 /* Crisp accessible focus ring */
-[data-urmail-skin="active"] .vellum-shell :is(button, a, input, select, textarea):focus-visible {
+[data-urmail-skin="active"] [data-um-workspace] :is(button, a, input, select, textarea):focus-visible {
   outline: none;
   box-shadow: var(--frost-ring-focus);
 }
 
 /* Scrollbar & selection polish */
-[data-urmail-skin="active"] .vellum-shell ::selection {
+[data-urmail-skin="active"] [data-um-workspace] ::selection {
   background-color: var(--um-brand-soft);
   color: var(--um-ink);
 }
 
-[data-urmail-skin="active"] .vellum-shell * {
+[data-urmail-skin="active"] [data-um-workspace] * {
   scrollbar-width: thin;
   scrollbar-color: var(--um-border-strong) transparent;
 }

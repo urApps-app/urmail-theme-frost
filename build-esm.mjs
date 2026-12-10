@@ -6,20 +6,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
 
 function loadEsbuild() {
-  const candidates = [
-    "esbuild",
-    path.resolve(__dirname, "../../urmail/web/node_modules/esbuild"),
-  ];
-  for (const candidate of candidates) {
-    try {
-      return require(candidate);
-    } catch {
-      // try next candidate
-    }
+  try {
+    return require("esbuild");
+  } catch {
+    throw new Error(
+      "esbuild not found. Run `npm install` in themes/frost before building.",
+    );
   }
-  throw new Error(
-    "esbuild not found. Install it with `npm install --no-save esbuild` or ensure ../../urmail/web/node_modules/esbuild exists.",
-  );
 }
 
 const esbuild = loadEsbuild();
