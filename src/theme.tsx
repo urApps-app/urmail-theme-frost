@@ -42,7 +42,6 @@ function createFrostWorkspaceHome(
           name="theme.frost.workspace.hero"
           layout="vertical"
           context={{ themeId: id }}
-          fallback={<FrostDefaultHero />}
         />
         {CoreHome ? (
           <CoreHome {...props} />
