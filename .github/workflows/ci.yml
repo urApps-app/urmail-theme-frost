@@ -23,8 +23,5 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install dependencies (locked)
-        run: npm ci --no-audit --no-fund
-
       - name: Validate theme manifest and assets
         run: make validate

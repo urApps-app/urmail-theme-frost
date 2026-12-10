@@ -18,19 +18,21 @@ const SCOPE = '[data-urmail-skin="active"]';
 const manifest = readJSON("manifest.json");
 
 // --- manifest -------------------------------------------------------------
-check(manifest.schema_version === 2, "manifest.schema_version must be 2");
+check(manifest.schema_version === 3, "manifest.schema_version must be 3");
+check(manifest.class === "base", 'manifest.class must be "base"');
 check(manifest.kind === "theme", 'manifest.kind must be "theme"');
 check(manifest.id === "frost", 'manifest.id must be "frost"');
-check(manifest.compatibility?.ui_contract === 1, "compatibility.ui_contract must be 1");
+check(manifest.compatibility?.ui_contract === 2, "compatibility.ui_contract must be 2");
 for (const legacy of [
   "theme_type",
   "entry",
   "supported_ui_slots",
   "supported_capabilities",
+  "frontend",
+  "regions",
 ]) {
   check(!(legacy in manifest), `manifest must not declare removed field "${legacy}"`);
 }
-check(manifest.frontend?.entry === "dist/theme.mjs", "frontend.entry must be dist/theme.mjs");
 check(manifest.i18n?.textdomain === "theme:frost", 'i18n.textdomain must be "theme:frost"');
 for (const s of manifest.stylesheets ?? []) {
   check(fs.existsSync(path.join(root, s)), `stylesheet ${s} is missing`);
@@ -58,7 +60,6 @@ check(
 );
 check(Object.keys(zh).every((k) => k.startsWith("theme.frost.")), 'i18n keys must start with "theme.frost."');
 check(fs.existsSync(path.join(root, "preview.png")), "preview.png is missing");
-check(fs.existsSync(path.join(root, "dist/theme.mjs")), "dist/theme.mjs is missing (run `make build`)");
 for (const p of ["manifest.json", "tokens.json", "assets/theme.css"]) {
   check(!read(p).includes("--vellum-"), `${p} must not reference legacy --vellum-* tokens`);
 }
@@ -129,4 +130,4 @@ if (errors.length) {
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
 }
-console.log(`frost ${manifest.version}: manifest v2, ui_contract 1, CSS scope, i18n, ESM bundle validated`);
+console.log(`frost ${manifest.version}: manifest v3, ui_contract 2, CSS scope and i18n validated`);

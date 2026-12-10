@@ -6,10 +6,5 @@
   "theme.frost.style.slate": "Nordic Slate",
   "theme.frost.style.aurora": "Arctic Teal",
   "theme.frost.config.accent_override.title": "Accent Color Override",
-  "theme.frost.config.accent_override.description": "Optional hex color overriding the active style variation's primary accent.",
-  "theme.frost.config.sidebar_width.title": "Sidebar Width (px)",
-  "theme.frost.config.sidebar_width.description": "Custom navigation sidebar width in pixels.",
-  "theme.frost.hero.badge": "Frost Workspace",
-  "theme.frost.hero.title": "Cool clarity for focused teamwork",
-  "theme.frost.hero.subtitle": "Glacier surfaces, sharp hierarchy, and adaptive light/dark contrast."
+  "theme.frost.config.accent_override.description": "Optional hex color overriding the active style variation's primary accent."
 }

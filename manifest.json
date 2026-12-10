@@ -1,12 +1,13 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
+  "class": "base",
   "kind": "theme",
   "id": "frost",
   "name": "Frost",
-  "version": "3.1.0",
+  "version": "4.0.0",
   "publisher": "urmail-official",
   "license": "AGPL-3.0",
-  "description": "Cool modern enterprise workspace theme with glacier blue accents, sharp corners, and floating card layout.",
+  "description": "Cool modern enterprise workspace theme with glacier blue accents, sharp corners, and translucent surfaces.",
   "i18n": {
     "textdomain": "theme:frost",
     "locales_dir": "i18n"
@@ -14,23 +15,14 @@
   "stylesheets": [
     "assets/theme.css"
   ],
-  "frontend": {
-    "entry": "dist/theme.mjs"
-  },
-  "regions": [
-    {
-      "id": "theme.frost.workspace.hero",
-      "description": "Frost workspace hero banner region"
-    }
-  ],
   "default_options": {
     "radius": "sharp",
     "style_variation": "glacier"
   },
   "compatibility": {
-    "core_sdk": "^2.0.0",
+    "core_sdk": "^3.0.0",
     "urmail_version": "*",
-    "ui_contract": 1
+    "ui_contract": 2
   },
   "style_variations": [
     {
@@ -198,14 +190,6 @@
         "title": "Accent Color Override",
         "description": "Optional hex color overriding the active style variation's primary accent.",
         "format": "color"
-      },
-      "sidebar_width": {
-        "type": "integer",
-        "title": "Sidebar Width (px)",
-        "description": "Custom navigation sidebar width in pixels.",
-        "minimum": 200,
-        "maximum": 320,
-        "default": 240
       }
     }
   },
@@ -213,10 +197,6 @@
     "accent_override": {
       "light": "--brand-primary",
       "dark": "--brand-primary"
-    },
-    "sidebar_width": {
-      "css_var": "--um-ext-frost-sidebar-width",
-      "unit": "px"
     }
   }
 }

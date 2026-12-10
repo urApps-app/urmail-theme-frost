@@ -1,13 +1,9 @@
 {
   "name": "@urmail-theme/frost",
-  "version": "3.1.0",
+  "version": "4.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build-esm.mjs",
     "validate": "node scripts/validate.mjs"
-  },
-  "devDependencies": {
-    "esbuild": "^0.24.0"
   }
 }

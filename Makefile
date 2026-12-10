@@ -5,13 +5,11 @@ NODE ?= node
 .PHONY: build validate pack clean
 
 build:
-	@mkdir -p dist
-	$(NODE) build-esm.mjs
+	@$(NODE) scripts/validate.mjs
 
-validate: build
+validate:
 	@$(NODE) scripts/validate.mjs
 	@test -s assets/theme.css
-	@test -s dist/theme.mjs
 	@test -f preview.png
 
 pack: validate

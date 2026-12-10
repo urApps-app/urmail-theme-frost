@@ -6,10 +6,5 @@
   "theme.frost.style.slate": "北欧岩灰",
   "theme.frost.style.aurora": "极光青",
   "theme.frost.config.accent_override.title": "自定义主色调",
-  "theme.frost.config.accent_override.description": "可选十六进制颜色，用于覆盖当前风格变体的默认主色调。",
-  "theme.frost.config.sidebar_width.title": "侧边栏宽度 (px)",
-  "theme.frost.config.sidebar_width.description": "自定义导航侧边栏的像素宽度。",
-  "theme.frost.hero.badge": "Frost 极光工作台",
-  "theme.frost.hero.title": "清冽高效，专注团队协作",
-  "theme.frost.hero.subtitle": "冰川质感界面、利落视觉层级与浅深色自适应对比度。"
+  "theme.frost.config.accent_override.description": "可选十六进制颜色，用于覆盖当前风格变体的默认主色调。"
 }
