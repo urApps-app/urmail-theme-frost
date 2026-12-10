@@ -60,9 +60,7 @@ function createFrostWorkspaceHome(
   return FrostWorkspaceHome;
 }
 
-export const templates: Record<string, ComponentType<HomeTemplateProps>> = {
-  "workspace.home": createFrostWorkspaceHome(),
-};
+export const templates: Record<string, ComponentType<HomeTemplateProps>> = {};
 
 export function setup(ctx: UrMailThemeContext): () => void {
   const unregisterFilter = ctx.hooks.addFilter<
