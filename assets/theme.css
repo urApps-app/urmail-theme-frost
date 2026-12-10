@@ -1,7 +1,12 @@
-/* Frost v3.0.0 — urMail Official Theme
+/* Frost v3.1.0 — urMail Official Theme
  * Cool modern enterprise workspace styling harmonizing with light/dark modes
- * and style variations (glacier, slate, aurora) via --um-* CSS custom properties
- * and public [data-um-*] workspace layout attributes.
+ * and style variations (glacier, slate, aurora).
+ *
+ * Contract: targets ui_contract 1 only — the stable [data-um-*] attributes and
+ * --um-* custom properties. Frost-private variables use the --frost-*
+ * namespace (--um-ext-frost-sidebar-width is optional and falls back to 240px).
+ * Every top-level selector is rooted at [data-urmail-skin="active"]
+ * (required by the core theme CSS sanitizer); no @import, no external url().
  */
 
 [data-urmail-skin="active"] {
@@ -10,10 +15,7 @@
   --frost-shadow-lg: 0 12px 32px -6px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
   --frost-glass-surface: rgba(255, 255, 255, 0.84);
   --frost-glass-border: var(--um-border);
-  --um-shadow-sm: var(--frost-shadow-sm);
-  --um-shadow-md: var(--frost-shadow-md);
-  --um-glass-surface: var(--frost-glass-surface);
-  --um-glass-blur: 10px;
+  --frost-glass-blur: 10px;
   --frost-ring-focus: 0 0 0 2px var(--um-brand-soft), 0 0 0 3.5px var(--brand-primary);
   --frost-font-sans:
     "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
@@ -21,8 +23,7 @@
     sans-serif;
 }
 
-:root.dark[data-urmail-skin="active"],
-[data-urmail-skin="active"].dark,
+:root[data-urmail-skin="active"].dark,
 [data-urmail-skin="active"] .dark {
   --frost-shadow-sm: 0 1px 2px rgba(2, 6, 23, 0.28);
   --frost-shadow-md: 0 6px 18px -2px rgba(2, 6, 23, 0.42), 0 1px 3px rgba(2, 6, 23, 0.26);
@@ -38,9 +39,8 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Subtle translucent header & toolbar polish */
-[data-urmail-skin="active"] [data-um-workspace] [data-um-topbar],
-[data-urmail-skin="active"] [data-um-workspace] header {
+/* Subtle translucent topbar polish */
+[data-urmail-skin="active"] [data-um-workspace] [data-um-topbar] {
   background-color: var(--frost-glass-surface);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -49,7 +49,7 @@
 
 /* Sidebar refinement with optional custom width binding */
 [data-urmail-skin="active"] [data-um-sidebar]:not([data-collapsed="true"]) {
-  width: var(--um-sidebar-width, 14rem);
+  width: var(--um-ext-frost-sidebar-width, 240px);
   background-color: var(--um-surface-muted);
   border-color: var(--um-border);
 }
@@ -60,17 +60,6 @@
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--um-border);
   box-shadow: var(--frost-shadow-md);
-}
-
-/* Floating card elevation & crisp border alignment */
-[data-urmail-skin="active"] [data-um-workspace] [data-slot="card"] {
-  border-color: var(--um-border);
-  box-shadow: var(--frost-shadow-sm);
-  transition: border-color 150ms ease, box-shadow 150ms ease;
-}
-
-[data-urmail-skin="active"] [data-um-workspace] [data-slot="card"]:hover {
-  border-color: var(--um-border-strong);
 }
 
 /* Mail list row hover, selection & active reading indicator */
@@ -117,8 +106,8 @@
   border: 1px solid var(--um-brand-border, var(--um-border));
   background:
     linear-gradient(135deg, var(--um-brand-soft) 0%, var(--frost-glass-surface) 75%);
-  backdrop-filter: blur(var(--um-glass-blur, 10px));
-  -webkit-backdrop-filter: blur(var(--um-glass-blur, 10px));
+  backdrop-filter: blur(var(--frost-glass-blur, 10px));
+  -webkit-backdrop-filter: blur(var(--frost-glass-blur, 10px));
   box-shadow: var(--frost-shadow-sm);
 }
 
