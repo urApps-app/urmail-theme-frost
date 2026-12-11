@@ -1,6 +1,6 @@
 # Frost — urMail Official Workspace Theme
 
-Version **4.0.0**. Workspace theme for [urMail](https://github.com/urApps-app/urmail) with glacier blue accents, sharp corners and a translucent top bar.
+Version **4.0.1**. Workspace theme for [urMail](https://github.com/urApps-app/urmail) with glacier blue accents, sharp corners and a translucent top bar.
 
 ## Compatibility
 
@@ -9,7 +9,8 @@ Declared in `manifest.json` → `compatibility`:
 | Field | Value | Meaning |
 |---|---|---|
 | `core_sdk` | `^3.0.0` | Core SDK range |
-| `urmail_version` | `*` | Any urMail core that satisfies the other constraints |
+| `urmail_version` | `>=2.0.0 <3.0.0` | Supported urMail core version range |
+| `tested_up_to` | `2.0.1` | Latest urMail core version tested against |
 | `ui_contract` | `2` | Minimum core UI contract for stable `data-um-*` attributes and `--um-*` custom properties |
 
 Frost is a base theme using Theme Manifest **v3**. Style variations apply through tokens and scoped CSS.
