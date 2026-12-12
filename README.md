@@ -1,6 +1,8 @@
-# Frost — urMail Official Workspace Theme
+# Frost — urMail Official Workspace Theme (Deprecated)
 
-Version **4.0.1**. Workspace theme for [urMail](https://github.com/urApps-app/urmail) with glacier blue accents, sharp corners and a translucent top bar.
+> **Deprecated**: This theme is deprecated and no longer maintained. Current versions of [urMail](https://github.com/urApps-app/urmail) no longer support uploading, installing, or activating external `.urtheme` packages.
+
+Version **4.0.1**. Historical workspace theme for [urMail](https://github.com/urApps-app/urmail) with glacier blue accents, sharp corners and a translucent top bar.
 
 ## Compatibility
 
